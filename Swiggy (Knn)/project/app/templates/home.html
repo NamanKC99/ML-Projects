@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Rating Predictor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .content {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .form-section, .results-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background: #5a6fd8;
+        }
+        
+        .results {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            margin-top: 20px;
+        }
+        
+        .result-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .result-label {
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .result-value {
+            color: #667eea;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .prediction {
+            background: #28a745;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .error {
+            background: #dc3545;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍽️ Restaurant Rating Predictor</h1>
+            <p>Predict Restaurant Rating using KNN</p>  <!-- Updated description -->
+        </div>
+        
+        <div class="content">
+            <div class="form-section">
+                <h2>Input Restaurant Details</h2>
+                
+                <!-- Form for prediction -->
+                <form method="post" action="">
+                    {% csrf_token %}
+                    
+                    <div class="form-group">
+                        <label for="ID">ID:</label>
+                        <input type="number" id="ID" name="ID" min="1" value="1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="Price">Price (₹):</label>
+                        <input type="number" id="Price" name="Price" min="0" value="500" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="Total_ratings">Total Ratings:</label>
+                        <input type="number" id="Total_ratings" name="Total_ratings" min="0" value="100" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="Delivery_time">Delivery Time (minutes):</label>
+                        <input type="number" id="Delivery_time" name="Delivery_time" min="1" value="30" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="City">City:</label>
+                        <select id="City" name="City" required>
+                            <option value="1">Kolkata</option>
+                            <option value="2">Mumbai</option>
+                            <option value="3">Delhi</option>
+                            <option value="4">Bangalore</option>
+                            <option value="5">Hyderabad</option>
+                            <option value="6">Chennai</option>
+                            <option value="7">Pune</option>
+                            <option value="8">Banglore</option>
+                            <option value="9">Surat</option>
+                            <option value="10">Ahmedabad</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn">Predict Rating</button>
+                </form>
+                
+                <p style="margin-top: 20px; font-size: 0.9rem; color: #6c757d;">
+                    Enter details and submit to get a prediction.
+                </p>
+            </div>
+            
+            <div class="results-section">
+                <h2>Prediction Results</h2>
+                
+                <!-- Display prediction if available (after POST) -->
+                {% if prediction_result %}
+                    <div class="prediction">
+                        <h3>Predicted Average Rating</h3>
+                        <div style="font-size: 2.5rem; margin: 10px 0;">{{ prediction_result }}/5</div>
+                        <p>Based on the input data provided</p>
+                    </div>
+                    
+                    <!-- Display input summary if available -->
+                    {% if input_summary %}
+                        <div class="results" style="margin-top: 20px;">
+                            <h4>Input Summary:</h4>
+                            <div class="result-item">
+                                <span class="result-label">ID:</span>
+                                <span class="result-value">{{ input_summary.ID }}</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Price:</span>
+                                <span class="result-value">₹{{ input_summary.Price }}</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Total Ratings:</span>
+                                <span class="result-value">{{ input_summary.Total_ratings }}</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Delivery Time:</span>
+                                <span class="result-value">{{ input_summary.Delivery_time }} min</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">City:</span>
+                                <span class="result-value">{{ input_summary.City }}</span>
+                            </div>
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <div class="results" style="background: #fff3cd; border-color: #ffeaa7; color: #856404;">
+                        <p>Submit the form on the left to get a prediction. Model Score (KNN R²): {{ score|default:"N/A" }}</p>
+                        {% if mse %}<p>MSE: {{ mse }}</p>{% endif %}
+                    </div>
+                {% endif %}
+                
+                <!-- Optional: Error display -->
+                {% if error_message %}
+                    <div class="error">{{ error_message }}</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
