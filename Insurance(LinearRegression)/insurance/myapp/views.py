@@ -6,7 +6,7 @@ from sklearn.metrics import mean_squared_error
 
 def home(request):
     # Load and preprocess data (your exact code)
-    data = pd.read_csv(r'C:\Users\roky\Desktop\PROJECTS(COACHIG)\Insurance\insurance.csv')  # Raw string for Windows path
+    data = pd.read_csv(r'C:\Users\roky\Desktop\PROJECTS(COACHIG)\Insurance(LinearRegression)\insurance.csv')  # Raw string for Windows path
     data['sex'].replace(to_replace=['male', 'female'], value=[1, 0], inplace=True)
     data['smoker'].replace(to_replace=['yes', 'no'], value=[1, 0], inplace=True)
     data['region'].replace(to_replace=['southwest', 'southeast', 'northwest', 'northeast'], value=[1, 2, 3, 4], inplace=True)
